@@ -10,8 +10,9 @@ Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>
 
 import logging
 
-from neuroml_mcp.server.main import mcp_app
 from typer.testing import CliRunner
+
+from neuroml_mcp.server.main import mcp_app
 
 runner = CliRunner()
 

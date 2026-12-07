@@ -2,18 +2,19 @@
 """
 Tests of the neuroml_mcp tool tag vocabulary.
 
-File: mcp_pkg/tests/test_tool_tags.py
+File: tests/test_tool_tags.py
 
 Copyright 2026 Ankur Sinha
 Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>
 """
 
 from fastmcp.client import Client
+
 from neuroml_mcp.server.main import create_server
 
-#: The documented tag vocabulary (see docs/concepts/mcp.rst): scope tags
+#: The documented tag vocabulary: scope tags
 #: (local/web) plus functional/domain tags.  Every tool carries a domain
-#: tag; the ``testing`` tag is gone.  Tags are used for Klea's config
+#: tag; the ``testing`` tag is gone.  Tags are used for the server's config
 #: filtering only (which domain's tools to expose); behavioral intent
 #: (read-only / destructive) is carried by standard MCP tool annotations,
 #: not by tags.

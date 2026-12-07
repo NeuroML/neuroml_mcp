@@ -19,7 +19,7 @@ mcp_app = typer.Typer()
 async def create_server(port: int = 8542):
     """main server creator"""
     # Lazy: fastmcp/fastmcp_docs/starlette/neuroml_mcp.tools all pull in
-    # heavy deps (starlette, uvicorn, httpx, neuroml tool sandboxes, etc.)
+    # heavy deps (fastmcp, starlette, uvicorn, httpx, tool module imports, etc.)
     # Keep at function level so --help on the containing typer app stays fast.
     from fastmcp import FastMCP
     from fastmcp_docs import FastMCPDocs
@@ -27,7 +27,7 @@ async def create_server(port: int = 8542):
     from starlette.requests import Request
     from starlette.responses import JSONResponse, PlainTextResponse
 
-    from neuroml_mcp.tools import code_tools, neuroml_tools
+    from neuroml_mcp.tools import neuroml_tools
 
     from .app_lifespan import app_lifespan
 
@@ -38,7 +38,7 @@ async def create_server(port: int = 8542):
         """
     )
     mcp = FastMCP("neuroml_MCP", instructions=usage, lifespan=app_lifespan)
-    register_tools(mcp, [code_tools, neuroml_tools])
+    register_tools(mcp, [neuroml_tools])
 
     @mcp.custom_route("/health", methods=["GET"])
     async def health_check(request: Request) -> PlainTextResponse:

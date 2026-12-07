@@ -2,7 +2,7 @@
 """
 Test NeuroML tools
 
-File: mcp_pkg/tests/test_neuroml_tools.py
+File: tests/test_neuroml_tools.py
 
 Copyright 2026 Ankur Sinha
 Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>
@@ -13,6 +13,7 @@ import logging
 import httpx
 import pytest
 import pytest_asyncio
+
 from neuroml_mcp.tools.neuroml_tools import (
     get_models_from_neuromldb,
     get_repositories_from_open_source_brain,

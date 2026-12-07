@@ -11,6 +11,7 @@ Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>
 import pytest
 from fastmcp.client import Client
 from fastmcp.client.transports import FastMCPTransport
+
 from neuroml_mcp.server.main import create_server
 
 

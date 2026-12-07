@@ -2,7 +2,7 @@
 """
 Lifespan for MCP server
 
-File: mcp_pkg/neuroml_mcp/server/app_lifespan.py
+File: neuroml_mcp/server/app_lifespan.py
 
 Copyright 2026 Ankur Sinha
 Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>

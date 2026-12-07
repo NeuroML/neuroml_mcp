@@ -2,7 +2,7 @@
 """
 Tools for generating NeuroML code
 
-File: codegen_tools.py
+File: neuroml_tools.py
 
 Copyright 2026 Ankur Sinha
 Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>
@@ -10,7 +10,6 @@ Author: Ankur Sinha <sanjay DOT ankur AT gmail DOT com>
 
 import asyncio
 import logging
-from dataclasses import asdict
 from textwrap import dedent
 from typing import Any
 
@@ -31,7 +30,6 @@ from tenacity import (
 )
 
 from ..utils import NML_MCP_DIRS
-
 
 logger = logging.getLogger(__name__)
 
@@ -178,10 +176,18 @@ async def run_lems_simulation(lems_file: str) -> ToolResult:
         Dict with simulation results: stdout, stderr, returncode (0 for
         success), and data (execution time, resource usage, etc.).
     """
-    command_args = ["pynml", lems_file]
-    request = RunCommand(command=command_args)
-    result = await f.run(request)
-    data = asdict(result)
+    argv = ["pynml", lems_file]
+    process = await asyncio.create_subprocess_exec(
+        *argv,
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.PIPE,
+    )
+    stdout, stderr = await process.communicate()
+    data = {
+        "returncode": process.returncode,
+        "stdout": stdout.decode("utf-8", errors="replace"),
+        "stderr": stderr.decode("utf-8", errors="replace"),
+    }
     # Map non-zero returncode to is_error for MCP compliance
     if data.get("returncode") not in (0, None):
         data = {
